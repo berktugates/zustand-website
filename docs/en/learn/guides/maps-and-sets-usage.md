@@ -126,16 +126,16 @@ set((state) => ({
 
 ## Pitfall: Type Hints for Empty Collections
 
-Provide type hints when initializing empty Maps and Sets:
+When initializing empty Maps and Sets, specify their types explicitly:
 
 ```ts
 {
-  ids: new Set([] as string[]),
-  users: new Map([] as [string, User][])
+  ids: new Set<string>(),
+  users: new Map<string, User>()
 }
 ```
 
-Without type hints, TypeScript infers `never[]` which prevents adding items later.
+With no entries to infer from, explicit type arguments tell TypeScript which element, key, and value types the collections accept.
 
 ## Demos
 
